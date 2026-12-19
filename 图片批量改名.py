@@ -1,17 +1,17 @@
 
 import os
-from asyncio import wait
-from time import time, sleep
+from time import sleep
 
 version = "0.1.2a"
 
 def rename_images():
+
     n_1 = "模式选择"
-    select_mode = int(input(f"{n_1:=^40}\n(1.自定义文件名;2.自动对齐左L;3.自动对齐右R)\n选择 :"))
-    print("重命名中....")
+    select_mode = int(input(f"{n_1:=^40}\n(1.自定义文件名;2.自动对齐右R)\n选择 :"))
+    print("重命名中....\n"+"="*40)
     if select_mode == 1:
         # 将获取的输入转为字符串格式
-        frist_name = str(input("自定义文件名为(X+001)\nX = "))
+        frist_name: str = str(input("自定义文件名为(X+001)\nX = "))
 
     # 获取脚本所在的文件夹路径
     current_dir = os.path.dirname(os.path.abspath(__file__))
@@ -39,10 +39,10 @@ def rename_images():
         if select_mode == 1:#1.自定义文件名
             new_name = f"{frist_name}{count:0>4}{file_ext}"
 
-        elif select_mode == 2:#2.自动对齐左L
-            new_name = f"{count:0<4}{file_ext}"
+        #elif select_mode == 2:#2.自动对齐左L
+        #    new_name = f"{count:0<4}{file_ext}"
 
-        elif select_mode == 3:#3.自动对齐右R
+        elif select_mode == 2:#3.自动对齐右R
             new_name = f"{count:0>4}{file_ext}"
 
         else :#其他输入
@@ -54,13 +54,14 @@ def rename_images():
         
         # 执行重命名
         os.rename(old_path, new_path)
-        print(f"已将 {filename} 重命名为 {new_name}")
+        print(f"已将  {filename: <15} 重命名为  {new_name}")
         count += 1
     #神秘等待
     sleep(2)
-    print("✅ 所有图片重命名完成！")
+    print("="*40+"\n✅ 所有图片重命名完成！")
 
 
 if __name__ == "__main__":
     rename_images()
+    #sleep(20)
     input("按下任意按键结束")
