@@ -2,7 +2,7 @@
 import os
 from time import sleep
 
-version = "0.1.2a"
+version = "0.1.3a"
 
 def rename_images():
 
@@ -17,7 +17,7 @@ def rename_images():
     current_dir = os.path.dirname(os.path.abspath(__file__))
     
     # 定义要处理的图片格式（可根据需要添加）
-    image_extensions = ('.jpg', '.jpeg', '.png', '.gif', '.bmp', '.webp', '.tiff')
+    image_extensions = ('.jpg', '.jpeg', '.png', '.gif', '.bmp', '.webp', '.tiff','.heic')
     
     # 收集所有图片文件
     image_files = []

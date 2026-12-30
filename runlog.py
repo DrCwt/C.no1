@@ -2,14 +2,16 @@
 import os
 import time
 
-text_key=True
 
-def Tprint(*a,sep=" ",end="\n"):
+#测试用打印
+text_key=True
+def Tprint(*a,sep:str=" ",end:str="\n"):
     c=""
     for item in a:
         c+=str(item)
         c+=sep
-    if text_key: print(c,end=end)
+    c.rstrip(sep)
+    if text_key: print(">>",c,end=end)
 """
 def tprint(a,b):
     if text_key: print(a,b)
@@ -43,6 +45,10 @@ def fileChange_Linebreak_N (File_Name:str, OperationW_Method:str= "a+", Encoding
             Tprint('添加换行符')
             file_Change.write("\n")
 
+def fileChange_():
+    Tprint()
+
+#时间输出
 def out_time ():
     b1, b2 = time.strftime("%Y/%m/%d %H:%M:%S").split(" ")
     b0 = b1 + " " + b2
